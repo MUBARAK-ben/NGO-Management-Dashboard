@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicBridge NGO | Beneficiaries, Donations &amp; Project Reporting</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">CB</span>
+        <div>
+          <strong>CivicBridge NGO</strong>
+          <small>Outreach &bull; Funds &bull; Impact</small>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="NGO management modules">
+        <button type="button" class="nav-btn active" data-view="beneficiaries">
+          <span>Beneficiaries</span>
+          <span id="navBenCount" class="nav-pill">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="donations">
+          <span>Donations</span>
+          <span id="navDonCount" class="nav-pill">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="projects">
+          <span>Project Reports</span>
+          <span id="navProjCount" class="nav-pill">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="resetNgoDemoBtn" class="btn btn-ghost-light btn-sm btn-block">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Beneficiaries &amp; Outreach</h1>
+          <p id="viewSubtitle" class="muted-text">Track enrolled community beneficiaries, program tracks, and support status.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="openLogDonationBtn" class="btn btn-outline">+ Log Donation</button>
+          <button type="button" id="openAddBenBtn" class="btn btn-primary">+ Add Beneficiary</button>
+        </div>
+      </header>
+
+      <!-- KPI Strip -->
+      <section class="kpi-grid" aria-label="NGO impact metrics">
+        <div class="kpi-card">
+          <span class="kpi-label">Enrolled Beneficiaries</span>
+          <strong id="kpiBeneficiaries" class="kpi-value">0</strong>
+          <span id="kpiActiveBen" class="kpi-trend positive">0 active in programs</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Total Funds Raised</span>
+          <strong id="kpiFundsRaised" class="kpi-value positive">₦0</strong>
+          <span id="kpiDonationCount" class="kpi-trend">0 recorded contributions</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Active Projects</span>
+          <strong id="kpiProjects" class="kpi-value">0</strong>
+          <span id="kpiBudgetUsed" class="kpi-trend">₦0 utilized</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">Outreach Reach</span>
+          <strong id="kpiReachRate" class="kpi-value">0%</strong>
+          <span class="kpi-trend">Reached vs. target</span>
+        </div>
+      </section>
+
+      <!-- VIEW 1: BENEFICIARIES -->
+      <section id="view-beneficiaries" class="view-panel">
+        <div class="toolbar">
+          <div class="filter-group">
+            <select id="benProgramFilter" class="select-control">
+              <option value="all">All Program Tracks</option>
+              <option value="Youth Digital & Literacy">Youth Digital &amp; Literacy</option>
+              <option value="Clean Water & Health">Clean Water &amp; Health</option>
+              <option value="Food Security & Livelihoods">Food Security &amp; Livelihoods</option>
+            </select>
+
+            <select id="benStatusFilter" class="select-control">
+              <option value="all">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Graduated">Graduated</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <input type="search" id="benSearchInput" class="search-input" placeholder="Search beneficiary ID, name, or community..." />
+        </div>
+
+        <div class="card-surface">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ben ID</th>
+                  <th>Beneficiary / Group</th>
+                  <th>Program Track</th>
+                  <th>Community / State</th>
+                  <th>Enrolled</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="beneficiariesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: DONATIONS -->
+      <section id="view-donations" class="view-panel hidden">
+        <div class="toolbar">
+          <div class="filter-group">
+            <select id="donTypeFilter" class="select-control">
+              <option value="all">All Fund Types</option>
+              <option value="Grant">Grant</option>
+              <option value="Individual">Individual</option>
+              <option value="Corporate">Corporate</option>
+            </select>
+
+            <input type="search" id="donSearchInput" class="search-input" placeholder="Search donor, reference, or program..." />
+          </div>
+
+          <button type="button" id="quickLogDonationBtn" class="btn btn-accent btn-sm">+ Record Donation</button>
+        </div>
+
+        <div class="card-surface">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ref ID</th>
+                  <th>Donor</th>
+                  <th>Fund Type</th>
+                  <th>Program</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="donationsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PROJECT REPORTS -->
+      <section id="view-projects" class="view-panel hidden">
+        <div class="toolbar">
+          <input type="search" id="projectSearchInput" class="search-input" placeholder="Filter projects by title, location, or milestone..." />
+          <button type="button" id="openPublishReportBtn" class="btn btn-accent btn-sm">+ Post Progress Report</button>
+        </div>
+
+        <div id="projectsList" class="projects-grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="ngoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="ngoModalTitle">Modal</h3>
+        <button type="button" id="closeNgoModalBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="ngoModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
